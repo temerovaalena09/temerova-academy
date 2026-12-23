@@ -919,54 +919,163 @@ max-width: 100%;
     gap: 6px;
   }
 }
-/* SQL LAB INSIDE COURSE */
+
+/* SQL LAB — PREMIUM PRACTICE */
 
 .sql-lab {
-  margin-top: 30px;
-  padding: 28px;
-  border-radius: 24px;
-  background: linear-gradient(145deg, #e5faf4, #f1f8ff);
-  border: 1px solid #d5eee8;
-  box-shadow: 0 10px 28px #1a776d12;
+  position: relative;
+  overflow: hidden;
+  margin-top: 32px;
+  padding: 32px;
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 100% 0%, #dceaff 0, transparent 32%),
+    linear-gradient(145deg, #e8faf5 0%, #f5f8ff 55%, #f5f0ff 100%);
+  border: 1px solid #dcebe9;
+  box-shadow:
+    0 14px 36px #263b5910,
+    0 3px 8px #263b5908;
+}
+
+/* Верхний цветовой акцент */
+
+.sql-lab::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 32px;
+  width: 76px;
+  height: 4px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(90deg, #12b99d, #6c8cf5, #a78bfa);
+}
+
+/* Заголовок */
+
+.sql-lab-heading {
+  margin-bottom: 24px;
 }
 
 .sql-lab-heading > span {
-  color: #0c9b8e;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: #d4f5eb;
+  color: #078875;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.15px;
 }
 
 .sql-lab-heading h2 {
-  font-size: 26px;
-  margin: 8px 0;
+  margin: 12px 0 7px;
+  font-size: 27px;
+  line-height: 1.2;
+  letter-spacing: -0.7px;
 }
 
 .sql-lab-heading p {
-  color: #626b7e;
   max-width: 650px;
-  margin: 0 0 20px;
+  margin: 0;
+  color: #626b7e;
+  line-height: 1.6;
 }
+
+/* Карточки схемы */
 
 .sql-lab .card {
-  background: #fff;
+  background: #ffffff;
+  border: 1px solid #e6eaf2;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px #253c5b0a;
 }
+
+/* SQL-редактор */
 
 .sql-lab textarea.sql {
+  display: block;
+  width: 100%;
   min-height: 190px;
+  padding: 20px;
+  border: 1px solid #343957;
+  border-radius: 16px;
   background: #171a36;
   color: #e8f4ff;
-  border: 0;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  box-shadow: 0 8px 22px #171a3620;
+  resize: vertical;
 }
 
-@media(max-width:760px) {
+.sql-lab textarea.sql:focus {
+  outline: none;
+  border-color: #16b99e;
+  box-shadow:
+    0 0 0 3px #16b99e20,
+    0 8px 22px #171a3620;
+}
+
+/* Кнопка запуска */
+
+.sql-lab .row {
+  margin-top: 16px;
+}
+
+.sql-lab #course-run {
+  min-height: 46px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #079f8c, #16b99e);
+  color: #ffffff;
+  font-weight: 750;
+  box-shadow: 0 6px 16px #079f8c30;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.sql-lab #course-run:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 20px #079f8c40;
+}
+
+/* Область результата */
+
+.sql-lab #course-out {
+  margin-top: 20px;
+}
+
+/* Мобильная версия */
+
+@media (max-width: 760px) {
   .sql-lab {
-    padding: 18px;
-    border-radius: 18px;
+    margin-top: 24px;
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+
+  .sql-lab::before {
+    left: 18px;
+  }
+
+  .sql-lab-heading {
+    margin-bottom: 20px;
   }
 
   .sql-lab-heading h2 {
-    font-size: 22px;
+    font-size: 23px;
+  }
+
+  .sql-lab textarea.sql {
+    min-height: 170px;
+    padding: 15px;
+    font-size: 13px;
+  }
+
+  .sql-lab #course-run {
+    width: 100%;
+    justify-content: center;
   }
 }
 
@@ -1415,5 +1524,433 @@ max-width: 100%;
 
   .section-card h2 {
     font-size: 21px;
+  }
+}
+/* Размер изображения маскота на странице SQL */
+.sql-course-mascot-image {
+  display: block;
+  width: 115%;
+  height: 115%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translateY(30px);
+}
+
+/* SECTION PAGE */
+
+.section-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 245px;
+  padding: 28px 36px;
+  margin-bottom: 30px;
+  border-radius: 26px;
+  overflow: hidden;
+  background:
+  radial-gradient(circle at 90% 15%, #ffffffa0 0 7%, transparent 7.3%),
+  linear-gradient(125deg, var(--bg), #ffffff);
+  border: 1px solid #dcebe9;
+  box-shadow: 0 12px 30px #263b5910;
+}
+
+.section-hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+}
+
+.section-back {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.section-eyebrow {
+  display: block;
+  color: #079f8c;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.3px;
+}
+
+.section-hero h1 {
+  margin: 9px 0;
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -1.2px;
+}
+
+.section-hero p {
+  margin: 0;
+  color: #657487;
+}
+
+.section-hero-mascot {
+  width: 125px;
+  height: 145px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-hero-mascot img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.section-progress {
+  max-width: 330px;
+  margin-top: 22px;
+  color: #657487;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.section-progress-track {
+  height: 6px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #dce8e7;
+}
+
+.section-progress-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #12b99d, #6c8cf5);
+}
+
+.section-lessons {
+  margin-bottom: 24px;
+}
+
+.section-lessons-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-lessons-heading > div > span,
+.section-practice-link small {
+  color: #0c9b8e;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.1px;
+}
+
+.section-lessons-heading h2 {
+  margin: 5px 0 0;
+  font-size: 24px;
+}
+
+.section-lessons-count {
+  color: #7b8495;
+  font-size: 12px;
+}
+
+.section-lesson-list {
+  display: grid;
+  gap: 12px;
+}
+
+.section-lesson-card {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 18px 20px;
+  border: 1px solid #e8ebf2;
+  border-radius: 17px;
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 5px 17px #263b5908;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.section-lesson-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px #263b5912;
+}
+
+.section-lesson-number {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 13px;
+  background: #e5f7f2;
+  color: #079f8c;
+  font-size: 15px;
+  font-weight: 850;
+}
+
+.section-lesson-copy {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.section-lesson-copy small {
+  color: #8992a2;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .8px;
+}
+
+.section-lesson-copy b {
+  font-size: 14px;
+}
+
+.section-lesson-status {
+  color: #6c7b91;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.section-lesson-status.done {
+  color: #079f8c;
+}
+
+.section-practice-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: linear-gradient(110deg, #fff4d9, #fff9eb);
+  border: 1px solid #f5e6bf;
+  color: #292b3d;
+  text-decoration: none;
+}
+
+.section-practice-link > span:first-child {
+  display: grid;
+  gap: 5px;
+}
+
+.section-practice-link b {
+  font-size: 17px;
+}
+
+.section-practice-link > span:first-child > span {
+  color: #777487;
+  font-size: 12px;
+}
+
+.section-practice-arrow {
+  font-size: 26px;
+  color: #b98522;
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  .section-hero {
+    min-height: 205px;
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+
+  .section-hero-mascot {
+    width: 85px;
+    height: 110px;
+  }
+
+  .section-hero h1 {
+    font-size: 27px;
+  }
+
+  .section-lesson-card {
+    gap: 12px;
+    padding: 15px 12px;
+  }
+
+  .section-lesson-number {
+    width: 38px;
+    height: 38px;
+  }
+
+  .section-lesson-copy b {
+    font-size: 13px;
+  }
+
+  .section-lesson-status {
+    font-size: 10px;
+  }
+
+  .section-practice-link {
+    padding: 18px;
+  }
+}
+
+/* Увеличенная шапка раздела SQL */
+
+.section-hero {
+  min-height: 300px;
+  padding: 38px 44px;
+}
+
+.section-hero-copy {
+  max-width: 760px;
+}
+
+.section-back {
+  font-size: 15px;
+  margin-bottom: 26px;
+}
+
+.section-eyebrow {
+  font-size: 12px;
+}
+
+.section-hero h1 {
+  font-size: clamp(36px, 4.5vw, 48px);
+  margin: 12px 0;
+}
+
+.section-hero p {
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.section-progress {
+  max-width: 400px;
+  font-size: 14px;
+  margin-top: 25px;
+}
+
+.section-hero-mascot {
+  width: 190px;
+  height: 210px;
+}
+
+@media (max-width: 760px) {
+  .section-hero {
+    min-height: 250px;
+    padding: 25px 20px;
+  }
+
+  .section-hero h1 {
+    font-size: 32px;
+  }
+
+  .section-hero p {
+    font-size: 14px;
+  }
+
+  .section-hero-mascot {
+    width: 115px;
+    height: 145px;
+  }
+
+  .section-hero-mascot .dog.small {
+  width: 145px;
+  height: 155px;
+}
+}
+/* Увеличенный маскот в шапке раздела */
+
+.section-hero-mascot .dog.small {
+  width: 190px;
+  height: 210px;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+}
+/* Цвет шапки соответствует цвету раздела */
+
+.section-hero.c1 { --bg: #a8edc9; }
+.section-hero.c2 { --bg: #ffc99f; }
+.section-hero.c3 { --bg: #9de3e8; }
+.section-hero.c4 { --bg: #c4b5ff; }
+.section-hero.c5 { --bg: #ffb8d9; }
+.section-hero.c6 { --bg: #ffe18a; }
+
+/* Шапка отдельного урока */
+
+.lesson-hero {
+  padding: 34px 40px;
+  margin-bottom: 30px;
+  border-radius: 26px;
+  border: 1px solid #e5e9ed;
+  background: linear-gradient(125deg, var(--lesson-bg), #ffffff);
+  box-shadow: 0 12px 30px #263b5910;
+}
+
+.lesson.c1 { --lesson-bg: #ddf8ea; }
+.lesson.c2 { --lesson-bg: #ffead9; }
+.lesson.c3 { --lesson-bg: #d5f2f3; }
+.lesson.c4 { --lesson-bg: #e8e2ff; }
+.lesson.c5 { --lesson-bg: #ffe3f1; }
+.lesson.c6 { --lesson-bg: #fff3cc; }
+
+.lesson-back {
+  display: inline-flex;
+  margin-bottom: 24px;
+  padding: 9px 15px;
+  border-radius: 12px;
+  background: #ffffffbd;
+  color: #33364a;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lesson-eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  color: #687080;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.lesson-hero h1 {
+  margin: 0;
+  max-width: 850px;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.15;
+  color: #20243a;
+}
+
+@media (max-width: 760px) {
+  .lesson-hero {
+    padding: 25px 20px;
+    border-radius: 20px;
+  }
+}
+/* Увеличение текста уроков на компьютере */
+
+@media (min-width: 761px) {
+  .lesson {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  .lesson p {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  .lesson li {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  .lesson th,
+  .lesson td {
+    font-size: 16px;
   }
 }

@@ -225,8 +225,12 @@ course() {
   app.innerHTML = `
     <header class="title sql-course-hero">
   <div class="sql-course-mascot">
-    ${mascot('laptop')}
-  </div>
+  <img
+    class="sql-course-mascot-image"
+    src="${import.meta.env.BASE_URL}mascot-success.webp"
+    alt="Шнауцер: У тебя всё получится!"
+  >
+</div>
 
   <div class="sql-course-hero-copy">
     <a class="course-back" href="#program">
@@ -297,6 +301,7 @@ course() {
   };
 },
 
+
 section(id) {
   const b = blocks.find(x => x.id === Number(id));
 
@@ -309,42 +314,94 @@ section(id) {
   S.viewedSections[b.id] = true;
   store.save();
 
+  const ls = lessonsOf(b.id);
+  const done = ls.filter(l => S.studied[l.id]).length;
+
   app.innerHTML = `
-    <header class="title">
-      ${mascot('laptop')}
-      <div>
-        <a href="#course">← Курс SQL</a>
-        <h1>${SHORT[b.id - 1]}</h1>
-        <p class="muted">${b.level}</p>
+    <header class="section-hero ${color(b.id)}">
+      <div class="section-hero-copy">
+        <a class="section-back" href="#course">
+          ← Все разделы SQL
+        </a>
+
+        <span class="section-eyebrow">
+          РАЗДЕЛ ${String(b.id).padStart(2, '0')} · SQL
+        </span>
+
+        <h1>${esc(b.title)}</h1>
+        <p>${esc(b.level || ABOUT[b.id - 1] || '')}</p>
+
+        <div class="section-progress">
+          <span>${done} из ${ls.length} уроков изучено</span>
+          <div class="section-progress-track">
+            <i style="width:${ls.length ? Math.round(done / ls.length * 100) : 0}%"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-hero-mascot">
+        ${mascot('wave', 'small')}
       </div>
     </header>
 
-    <section class="card ${color(b.id)}">
-      <h2>${b.title}</h2>
+    <section class="section-lessons">
+      <div class="section-lessons-heading">
+        <div>
+          <span>ТВОЙ МАРШРУТ ОБУЧЕНИЯ</span>
+          <h2>Уроки раздела</h2>
+        </div>
+        <span class="section-lessons-count">${ls.length} урока</span>
+      </div>
 
-      <ul class="list">
-        ${lessonsOf(b.id).map((l, i) => `
-          <li>
-            <a href="#lesson/${l.id}">
-              Урок ${i + 1}. ${esc(l.title)}
-            </a>
-            <span>${S.studied[l.id] ? '✓' : ''}</span>
-          </li>
+      <div class="section-lesson-list">
+        ${ls.map((l, i) => `
+          <a class="section-lesson-card" href="#lesson/${l.id}">
+            <span class="section-lesson-number">
+              ${String(i + 1).padStart(2, '0')}
+            </span>
+
+            <span class="section-lesson-copy">
+              <small>УРОК ${i + 1}</small>
+              <b>${esc(l.title)}</b>
+            </span>
+
+            <span class="section-lesson-status ${S.studied[l.id] ? 'done' : ''}">
+              ${S.studied[l.id] ? '✓ Изучено' : 'Открыть →'}
+            </span>
+          </a>
         `).join('')}
-      </ul>
-
-      ${tasksOf(b.id).length ? `
-        <a class="btn soft" href="#practice/${b.id}">
-          Перейти к практике
-        </a>
-      ` : ''}
+      </div>
     </section>
+
+    ${tasksOf(b.id).length ? `
+      <a class="section-practice-link" href="#practice/${b.id}">
+        <span>
+          <small>ЗАКРЕПИ ЗНАНИЯ</small>
+          <b>Практика по разделу</b>
+          <span>Переходи от теории к решению задач</span>
+        </span>
+        <span class="section-practice-arrow">→</span>
+      </a>
+    ` : ''}
   `;
 },
   lesson(id) {
     const i = lessons.findIndex(l => l.id === id), l = lessons[i] || lessons[0];
     S.viewed[l.id] = true; S.last = l.id; store.save();
-    app.innerHTML = `<article class="lesson ${color(l.block)}"><a href="#program/${l.block}">← Программа</a><h1>${esc(l.title)}</h1>
+    app.innerHTML = `
+<article class="lesson ${color(l.block)}">
+
+  <header class="lesson-hero">
+    <a class="lesson-back" href="#section/${l.block}">
+      ← К урокам раздела
+    </a>
+
+    <span class="lesson-eyebrow">
+      TEMEROVA ACADEMY · SQL
+    </span>
+
+    <h1>${esc(l.title)}</h1>
+  </header>
 ${l.parts.map(p => p.html ?? `<div class="example"><pre>${highlight(p.sql)}</pre>${p.run ? `<button class="btn soft try" data-sql="${esc(p.sql)}">▶ Запустить и попробовать</button>` : ''}<div class="play"></div></div>`).join('')}
 <div class="row"><button class="btn" id="done">${S.studied[l.id] ? '✅ Изучено' : 'Я поняла этот урок'}</button>
 ${lessons[i + 1] ? `<a class="btn soft" href="#lesson/${lessons[i + 1].id}">Следующий урок →</a>` : ''}
