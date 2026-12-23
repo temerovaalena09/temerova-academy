@@ -223,14 +223,34 @@ ${editor(S.drafts.sandbox ?? 'SELECT * FROM employees;')}<div class="row"><butto
 
 course() {
   app.innerHTML = `
-    <header class="title">
-      ${mascot('laptop')}
-      <div>
-        <a href="#program">← Учебная программа</a>
-        <h1>Курс SQL</h1>
-        <p class="muted">Последовательно осваивай SQL — от основ до сложных запросов.</p>
-      </div>
-    </header>
+    <header class="title sql-course-hero">
+  <div class="sql-course-mascot">
+    ${mascot('laptop')}
+  </div>
+
+  <div class="sql-course-hero-copy">
+    <a class="course-back" href="#program">
+      <span>←</span>
+      Учебная программа
+    </a>
+
+    <span class="sql-course-label">TEMEROVA ACADEMY · КУРС 01</span>
+
+    <h1>SQL</h1>
+
+    <p class="muted">
+      От первых запросов до уверенной работы с базами данных.
+      Изучай, практикуйся и развивай аналитическое мышление.
+    </p>
+
+    <div class="sql-course-tags">
+      <span>Теория</span>
+      <span>Примеры</span>
+      <span>Практика</span>
+      <span>Тренажёр</span>
+    </div>
+  </div>
+</header>
 
     <div class="section-grid">
       ${blocks.map(b => `

@@ -1066,3 +1066,354 @@ max-width: 100%;
     font-size: 15px;
   }
 }
+/* =================================
+   SQL COURSE — PREMIUM DESIGN
+================================= */
+
+/* Большая шапка курса */
+
+.sql-course-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  gap: 35px;
+
+  min-height: 310px;
+  padding: 28px 42px;
+  margin-bottom: 28px;
+
+  border: 0;
+  border-radius: 30px;
+
+  background:
+    radial-gradient(circle at 85% 15%, #ffd66e 0 6%, transparent 6.3%),
+    radial-gradient(circle at 90% 100%, #a9eade 0 25%, transparent 25.3%),
+    linear-gradient(120deg, #e9e5ff, #f3f8ff);
+
+  box-shadow:
+    0 16px 38px #29215c12,
+    inset 0 1px 0 #ffffff;
+}
+
+/* Маскот */
+
+.sql-course-mascot {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  width: 34%;
+  min-width: 240px;
+  height: 255px;
+  flex: none;
+}
+
+.sql-course-mascot .dog {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+
+  filter: drop-shadow(0 14px 14px #35305b25);
+}
+
+/* Текст шапки */
+
+.sql-course-hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.course-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 22px;
+  padding: 10px 16px;
+
+  border: 1px solid #ffffff;
+  border-radius: 12px;
+
+  background: #ffffffb8;
+  color: #454166;
+
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+
+  box-shadow: 0 4px 12px #51418b0c;
+  transition: .2s ease;
+}
+
+.course-back span {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.course-back:hover {
+  background: #fff;
+  transform: translateX(-3px);
+}
+
+.sql-course-label {
+  display: block;
+  margin-bottom: 8px;
+
+  color: #0c9b8e;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.sql-course-hero h1 {
+  margin: 0 0 12px;
+
+  color: #171a36;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: -3px;
+  font-weight: 900;
+}
+
+.sql-course-hero-copy > p {
+  max-width: 540px;
+  margin: 0;
+
+  color: #565775;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.sql-course-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.sql-course-tags span {
+  padding: 7px 12px;
+
+  border: 1px solid #ffffff;
+  border-radius: 30px;
+
+  background: #ffffffa8;
+  color: #514b78;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+
+/* =================================
+   SQL SECTION CARDS
+================================= */
+
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.section-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 190px;
+  margin: 0;
+  padding: 22px;
+
+  border: 1px solid #ffffff;
+  border-top: 0;
+  border-radius: 22px;
+
+  background: linear-gradient(
+    145deg,
+    var(--bg),
+    #ffffff
+  );
+
+  box-shadow:
+    0 8px 22px #29215c0b,
+    inset 0 1px 0 #ffffff;
+
+  transition:
+    transform .22s ease,
+    box-shadow .22s ease;
+}
+
+.section-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  width: 115px;
+  height: 115px;
+  right: -35px;
+  bottom: -45px;
+
+  border: 18px solid #ffffff75;
+  border-radius: 50%;
+}
+
+.section-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 16px 32px #29215c18,
+    inset 0 1px 0 #ffffff;
+}
+
+.section-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-bottom: 22px;
+}
+
+.section-number {
+  display: grid;
+  place-items: center;
+
+  width: 43px;
+  height: 43px;
+
+  border-radius: 14px;
+  background: var(--a);
+  color: #fff;
+
+  font-size: 15px;
+  font-weight: 900;
+
+  box-shadow: 0 5px 12px color-mix(in srgb, var(--a) 25%, transparent);
+}
+
+.section-status {
+  padding: 7px 11px;
+
+  border-radius: 30px;
+  background: #ffffffc9;
+  color: #16835d;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.section-card h2 {
+  position: relative;
+  z-index: 1;
+
+  margin: 0 0 18px;
+
+  color: #20203d;
+  font-size: 23px;
+  line-height: 1.25;
+  letter-spacing: -.5px;
+}
+
+.section-open {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-top: auto;
+
+  color: #494568;
+  font-size: 13px;
+  font-weight: 800;
+
+  transition: gap .2s;
+}
+
+.section-card:hover .section-open {
+  gap: 15px;
+}
+
+
+/* Мобильная версия */
+
+@media (max-width: 760px) {
+
+  .sql-course-hero {
+    min-height: 0;
+    padding: 20px;
+    gap: 8px;
+    border-radius: 22px;
+  }
+
+  .sql-course-mascot {
+    width: 34%;
+    min-width: 105px;
+    height: 175px;
+  }
+
+  .sql-course-hero-copy {
+    min-width: 0;
+  }
+
+  .course-back {
+    margin-bottom: 15px;
+    padding: 8px 11px;
+    font-size: 11px;
+  }
+
+  .sql-course-label {
+    font-size: 9px;
+    letter-spacing: .8px;
+  }
+
+  .sql-course-hero h1 {
+    font-size: 42px;
+  }
+
+  .sql-course-hero-copy > p {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .sql-course-tags {
+    gap: 5px;
+    margin-top: 12px;
+  }
+
+  .sql-course-tags span {
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+
+  .section-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .section-card {
+    min-height: 155px;
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .section-card-top {
+    margin-bottom: 15px;
+  }
+
+  .section-card h2 {
+    font-size: 21px;
+  }
+}
