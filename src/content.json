@@ -1,0 +1,1339 @@
+{
+ "blocks": [
+  {
+   "id": 1,
+   "title": "Основы баз данных",
+   "level": "Beginner"
+  },
+  {
+   "id": 2,
+   "title": "Получение данных",
+   "level": "Beginner"
+  },
+  {
+   "id": 3,
+   "title": "Фильтрация",
+   "level": "Beginner"
+  },
+  {
+   "id": 4,
+   "title": "Сортировка и ограничение",
+   "level": "Beginner"
+  },
+  {
+   "id": 5,
+   "title": "Функции и агрегация",
+   "level": "Junior"
+  },
+  {
+   "id": 6,
+   "title": "JOIN и подзапросы",
+   "level": "Junior"
+  }
+ ],
+ "lessons": [
+  {
+   "title": "Что такое база данных и SQL",
+   "parts": [
+    {
+     "html": "<p>Представь Excel-файл. В нём несколько листов, на каждом таблица. <b>База данных</b> устроена похоже: это набор таблиц.</p>"
+    },
+    {
+     "html": "<div class=\"scroll\"><table><tr><th>Слово</th><th>Что это</th><th>Пример</th></tr><tr><td>таблица</td><td>один «лист» с данными об одном и том же</td><td>сотрудники</td></tr><tr><td>строка</td><td>одна запись</td><td>всё про Анну</td></tr><tr><td>столбец (колонка)</td><td>одно свойство у всех записей</td><td>зарплата</td></tr><tr><td>запрос</td><td>вопрос к базе</td><td>«покажи имена сотрудников»</td></tr></table></div>"
+    },
+    {
+     "html": "<p><b>SQL</b> — язык, на котором задают такие вопросы. Запрос ничего не портит, пока он начинается со слова <code>SELECT</code>: ты только смотришь.</p>"
+    }
+   ],
+   "id": "l1",
+   "block": 1
+  },
+  {
+   "title": "Наши две главные таблицы",
+   "parts": [
+    {
+     "html": "<p>Почти все примеры уровня — про сотрудников. Вот таблица <code>employees</code> целиком (выведены основные столбцы). Возвращайся сюда, когда читаешь примеры.</p>"
+    },
+    {
+     "sql": "SELECT id, name, dept_id, salary, email FROM employees;",
+     "run": true
+    },
+    {
+     "html": "<p><code>id</code> — номер сотрудника, <code>name</code> — имя, <code>dept_id</code> — номер отдела, <code>salary</code> — зарплата в месяц, <code>email</code> — почта. Слово <code>NULL</code> значит «не заполнено».</p>"
+    },
+    {
+     "html": "<p>А это таблица отделов <code>departments</code>:</p>"
+    },
+    {
+     "sql": "SELECT * FROM departments;",
+     "run": true
+    }
+   ],
+   "id": "l2",
+   "block": 1
+  },
+  {
+   "title": "SELECT и FROM: покажи мне данные",
+   "parts": [
+    {
+     "html": "<p>Любой запрос на чтение отвечает на два вопроса: <b>что</b> показать (<code>SELECT</code>) и <b>откуда</b> взять (<code>FROM</code>).</p>"
+    },
+    {
+     "html": "<h3>Шаг 1. Один столбец</h3>"
+    },
+    {
+     "sql": "SELECT name\nFROM departments;",
+     "run": true
+    },
+    {
+     "html": "<div class=\"scroll\"><table><tr><th>Кусок запроса</th><th>По-русски</th></tr><tr><td><code>SELECT name</code></td><td>покажи столбец name</td></tr><tr><td><code>FROM departments</code></td><td>из таблицы departments</td></tr><tr><td><code>;</code></td><td>конец запроса</td></tr></table></div>"
+    },
+    {
+     "html": "<h3>Шаг 2. Два столбца — перечисляем через запятую</h3>"
+    },
+    {
+     "sql": "SELECT name, city\nFROM departments;",
+     "run": true
+    },
+    {
+     "html": "<h3>Шаг 3. Все столбцы сразу — звёздочка</h3>"
+    },
+    {
+     "sql": "SELECT *\nFROM departments;",
+     "run": true
+    },
+    {
+     "html": "<div class=\"tip\">Перед <code>FROM</code> запятую не ставят. <code>SELECT name, city, FROM departments</code> — ошибка.</div>"
+    }
+   ],
+   "id": "l3",
+   "block": 2
+  },
+  {
+   "title": "AS: даём столбцу новое имя",
+   "parts": [
+    {
+     "html": "<p><code>AS</code> переводится как «как». Он меняет <b>только заголовок в результате</b>. Сама таблица и данные в ней не меняются.</p>"
+    },
+    {
+     "html": "<h3>Шаг 1. Без AS</h3>"
+    },
+    {
+     "sql": "SELECT name\nFROM departments;",
+     "run": true
+    },
+    {
+     "html": "<p>Заголовок называется <code>name</code>. Непонятно, чьё это имя.</p>"
+    },
+    {
+     "html": "<h3>Шаг 2. С AS</h3>"
+    },
+    {
+     "sql": "SELECT name AS department\nFROM departments;",
+     "run": true
+    },
+    {
+     "html": "<p>Данные те же, а заголовок стал <code>department</code>. Читаем так: «покажи name <b>как</b> department».</p>"
+    },
+    {
+     "html": "<div class=\"scroll\"><table><tr><th>Кусок запроса</th><th>По-русски</th></tr><tr><td><code>name</code></td><td>что берём из таблицы</td></tr><tr><td><code>AS</code></td><td>назови это как</td></tr><tr><td><code>department</code></td><td>новое имя, придумываем сами</td></tr></table></div>"
+    },
+    {
+     "html": "<h3>Шаг 3. Переименуем два столбца</h3>"
+    },
+    {
+     "html": "<p>У каждого столбца свой <code>AS</code>, между столбцами запятая.</p>"
+    },
+    {
+     "sql": "SELECT name AS department,\n       city AS office_city\nFROM departments;",
+     "run": true
+    },
+    {
+     "html": "<h3>Шаг 4. Имя по-русски или с пробелом</h3>"
+    },
+    {
+     "html": "<p>Такое имя берём в <b>двойные</b> кавычки.</p>"
+    },
+    {
+     "sql": "SELECT name AS \"Отдел\",\n       city AS \"Город офиса\"\nFROM departments;",
+     "run": true
+    },
+    {
+     "html": "<h3>Шаг 5. Считаем и называем результат</h3>"
+    },
+    {
+     "html": "<p>В <code>SELECT</code> можно считать. Здесь <code>*</code> между двумя значениями значит «умножить»: зарплата за месяц × 12 месяцев.</p>"
+    },
+    {
+     "sql": "SELECT name,\n       salary,\n       salary * 12 AS year_salary\nFROM employees;",
+     "run": true
+    },
+    {
+     "html": "<p>База берёт каждую строку по очереди: у Анны 180000 × 12 = 2160000, потом Борис, и так далее. Столбца <code>year_salary</code> в таблице нет, он появляется только в ответе. Без <code>AS</code> заголовок был бы непонятным: <code>?column?</code>.</p>"
+    },
+    {
+     "html": "<h3>Шаг 6. Склеиваем текст</h3>"
+    },
+    {
+     "html": "<p>Две вертикальные черты <code>||</code> соединяют куски текста. Свой текст пишем в <b>одинарных</b> кавычках.</p>"
+    },
+    {
+     "sql": "SELECT name || ' из нашей команды' AS intro\nFROM employees;",
+     "run": true
+    },
+    {
+     "html": "<p><code>name</code> — берётся из таблицы, <code>&#x27; из нашей команды&#x27;</code> — добавляется к каждой строке как есть (с пробелом в начале, чтобы слова не слиплись).</p>"
+    },
+    {
+     "html": "<div class=\"tip\">Запомни: 'одинарные' кавычки — это текст, \"двойные\" — это название столбца. Звёздочка сразу после SELECT значит «все столбцы», а между числами — «умножить».</div>"
+    }
+   ],
+   "id": "l4",
+   "block": 2
+  },
+  {
+   "title": "DISTINCT: убираем повторы",
+   "parts": [
+    {
+     "html": "<p><code>DISTINCT</code> значит «разные»: каждое значение покажется один раз.</p>"
+    },
+    {
+     "html": "<h3>Шаг 1. Без DISTINCT</h3>"
+    },
+    {
+     "sql": "SELECT city\nFROM departments;",
+     "run": true
+    },
+    {
+     "html": "<p>Москва встречается дважды: в ней два отдела.</p>"
+    },
+    {
+     "html": "<h3>Шаг 2. С DISTINCT</h3>"
+    },
+    {
+     "sql": "SELECT DISTINCT city\nFROM departments;",
+     "run": true
+    },
+    {
+     "html": "<div class=\"tip\"><code>DISTINCT</code> сравнивает всю строку результата. Если выбрать <code>name, city</code>, повторов не будет: пары получаются разными.</div>"
+    }
+   ],
+   "id": "l5",
+   "block": 2
+  },
+  {
+   "title": "WHERE: оставляем только нужные строки",
+   "parts": [
+    {
+     "html": "<p><code>SELECT</code> выбирает <b>столбцы</b>, а <code>WHERE</code> («где») выбирает <b>строки</b>. База проверяет условие для каждой строки: подходит — показывает, нет — пропускает.</p>"
+    },
+    {
+     "html": "<h3>Шаг 1. Точное совпадение с числом</h3>"
+    },
+    {
+     "sql": "SELECT name, dept_id\nFROM employees\nWHERE dept_id = 2;",
+     "run": true
+    },
+    {
+     "html": "<p>Читаем: «покажи имя и отдел сотрудников, <b>где</b> номер отдела равен 2».</p>"
+    },
+    {
+     "html": "<h3>Шаг 2. Совпадение с текстом</h3>"
+    },
+    {
+     "html": "<p>Текст — в одинарных кавычках. Большие и маленькие буквы различаются.</p>"
+    },
+    {
+     "sql": "SELECT name, salary\nFROM employees\nWHERE name = 'Вика';",
+     "run": true
+    },
+    {
+     "html": "<h3>Шаг 3. Больше и меньше</h3>"
+    },
+    {
+     "sql": "SELECT name, salary\nFROM employees\nWHERE salary > 150000;",
+     "run": true
+    },
+    {
+     "html": "<div class=\"scroll\"><table><tr><th>Знак</th><th>Значит</th></tr><tr><td><code>=</code></td><td>равно</td></tr><tr><td><code>&lt;&gt;</code></td><td>не равно</td></tr><tr><td><code>&gt;</code> и <code>&lt;</code></td><td>больше и меньше</td></tr><tr><td><code>&gt;=</code> и <code>&lt;=</code></td><td>больше или равно, меньше или равно</td></tr></table></div>"
+    },
+    {
+     "html": "<p>Глеб и Егор с зарплатой ровно 150000 не попали. Чтобы попали, нужен знак <code>&gt;=</code>.</p>"
+    }
+   ],
+   "id": "l6",
+   "block": 3
+  },
+  {
+   "title": "AND, OR, NOT: несколько условий",
+   "parts": [
+    {
+     "html": "<p><code>AND</code> — «и», <code>OR</code> — «или», <code>NOT</code> — «не».</p>"
+    },
+    {
+     "html": "<h3>Шаг 1. AND: должны выполняться оба условия</h3>"
+    },
+    {
+     "sql": "SELECT name, dept_id, salary\nFROM employees\nWHERE dept_id = 2 AND salary > 150000;",
+     "run": true
+    },
+    {
+     "html": "<h3>Шаг 2. OR: хватит хотя бы одного</h3>"
+    },
+    {
+     "sql": "SELECT name, dept_id\nFROM employees\nWHERE dept_id = 1 OR dept_id = 3;",
+     "run": true
+    },
+    {
+     "html": "<h3>Шаг 3. NOT: переворачивает условие</h3>"
+    },
+    {
+     "sql": "SELECT name, dept_id\nFROM employees\nWHERE NOT dept_id = 2;",
+     "run": true
+    },
+    {
+     "html": "<p>Жанны в ответе нет: её отдел не заполнен. Про это — в теме NULL.</p>"
+    },
+    {
+     "html": "<h3>Шаг 4. AND вместе с OR — ставим скобки</h3>"
+    },
+    {
+     "html": "<p>Нужны люди из отдела 1 или 2, которые получают от 150000.</p>"
+    },
+    {
+     "sql": "SELECT name, dept_id, salary\nFROM employees\nWHERE (dept_id = 1 OR dept_id = 2)\n  AND salary >= 150000;",
+     "run": true
+    },
+    {
+     "html": "<div class=\"tip\">Без скобок сначала выполнится <code>AND</code>, и ответ будет другим. Есть и <code>AND</code>, и <code>OR</code>? Ставь скобки.</div>"
+    }
+   ],
+   "id": "l7",
+   "block": 3
+  },
+  {
+   "title": "BETWEEN и IN: короткая запись",
+   "parts": [
+    {
+     "html": "<h3>Шаг 1. BETWEEN — «между»</h3>"
+    },
+    {
+     "html": "<p>Границы тоже входят в ответ.</p>"
+    },
+    {
+     "sql": "SELECT name, salary\nFROM employees\nWHERE salary BETWEEN 110000 AND 150000;",
+     "run": true
+    },
+    {
+     "html": "<p>Это то же самое, что <code>salary &gt;= 110000 AND salary &lt;= 150000</code>.</p>"
+    },
+    {
+     "html": "<h3>Шаг 2. IN — «один из списка»</h3>"
+    },
+    {
+     "sql": "SELECT name, dept_id\nFROM employees\nWHERE dept_id IN (1, 3);",
+     "run": true
+    },
+    {
+     "html": "<p>Это то же самое, что <code>dept_id = 1 OR dept_id = 3</code>.</p>"
+    }
+   ],
+   "id": "l8",
+   "block": 3
+  },
+  {
+   "title": "LIKE: поиск по части текста",
+   "parts": [
+    {
+     "html": "<p><code>LIKE</code> значит «похоже на». В шаблоне есть два специальных знака: <code>%</code> — сколько угодно любых символов (или ни одного), <code>_</code> — ровно один символ.</p>"
+    },
+    {
+     "html": "<h3>Шаг 1. Начинается на букву</h3>"
+    },
+    {
+     "sql": "SELECT name\nFROM employees\nWHERE name LIKE 'Д%';",
+     "run": true
+    },
+    {
+     "html": "<p><code>&#x27;Д%&#x27;</code> — сначала буква Д, дальше что угодно.</p>"
+    },
+    {
+     "html": "<h3>Шаг 2. Заканчивается на текст</h3>"
+    },
+    {
+     "sql": "SELECT name, email\nFROM employees\nWHERE email LIKE '%@shop.ru';",
+     "run": true
+    },
+    {
+     "html": "<h3>Шаг 3. Буква внутри и точное число символов</h3>"
+    },
+    {
+     "sql": "SELECT name\nFROM employees\nWHERE name LIKE '%нн%';   -- где-то внутри есть «нн»",
+     "run": true
+    },
+    {
+     "sql": "SELECT name\nFROM employees\nWHERE name LIKE '____';   -- ровно 4 символа",
+     "run": true
+    },
+    {
+     "html": "<div class=\"tip\">Обычный <code>LIKE</code> различает регистр: <code>&#x27;д%&#x27;</code> не найдёт Дину. В PostgreSQL есть <code>ILIKE</code>, ему регистр не важен.</div>"
+    }
+   ],
+   "id": "l9",
+   "block": 3
+  },
+  {
+   "title": "NULL: значение не заполнено",
+   "parts": [
+    {
+     "html": "<p><code>NULL</code> — это не ноль и не пустой текст, а «мы не знаем». Поэтому сравнивать с ним через <code>=</code> нельзя.</p>"
+    },
+    {
+     "html": "<h3>Шаг 1. Так не работает</h3>"
+    },
+    {
+     "sql": "SELECT name\nFROM employees\nWHERE email = NULL;",
+     "run": true
+    },
+    {
+     "html": "<p>Результат пустой, хотя у двоих почты нет.</p>"
+    },
+    {
+     "html": "<h3>Шаг 2. Правильно: IS NULL</h3>"
+    },
+    {
+     "sql": "SELECT name, email\nFROM employees\nWHERE email IS NULL;",
+     "run": true
+    },
+    {
+     "html": "<h3>Шаг 3. Только заполненные: IS NOT NULL</h3>"
+    },
+    {
+     "sql": "SELECT name, email\nFROM employees\nWHERE email IS NOT NULL;",
+     "run": true
+    }
+   ],
+   "id": "l10",
+   "block": 3
+  },
+  {
+   "title": "ORDER BY: сортируем ответ",
+   "parts": [
+    {
+     "html": "<p><code>ORDER BY</code> значит «упорядочить по». Пишется в конце запроса.</p>"
+    },
+    {
+     "html": "<h3>Шаг 1. От меньшего к большему</h3>"
+    },
+    {
+     "sql": "SELECT name, salary\nFROM employees\nORDER BY salary;",
+     "run": true
+    },
+    {
+     "html": "<h3>Шаг 2. От большего к меньшему — DESC</h3>"
+    },
+    {
+     "sql": "SELECT name, salary\nFROM employees\nORDER BY salary DESC;",
+     "run": true
+    },
+    {
+     "html": "<p><code>ASC</code> — по возрастанию (так и без подсказки), <code>DESC</code> — по убыванию.</p>"
+    },
+    {
+     "html": "<h3>Шаг 3. По двум столбцам</h3>"
+    },
+    {
+     "html": "<p>Сначала по отделу, а внутри одного отдела — по зарплате от большей.</p>"
+    },
+    {
+     "sql": "SELECT name, dept_id, salary\nFROM employees\nORDER BY dept_id, salary DESC;",
+     "run": true
+    }
+   ],
+   "id": "l11",
+   "block": 4
+  },
+  {
+   "title": "LIMIT и OFFSET: только часть строк",
+   "parts": [
+    {
+     "html": "<h3>Шаг 1. Первые три строки</h3>"
+    },
+    {
+     "sql": "SELECT name, salary\nFROM employees\nORDER BY salary DESC\nLIMIT 3;",
+     "run": true
+    },
+    {
+     "html": "<p>Получили три самые большие зарплаты.</p>"
+    },
+    {
+     "html": "<h3>Шаг 2. Пропустить и взять</h3>"
+    },
+    {
+     "html": "<p><code>OFFSET 3</code> — пропусти три строки, <code>LIMIT 3</code> — возьми следующие три.</p>"
+    },
+    {
+     "sql": "SELECT name, salary\nFROM employees\nORDER BY salary DESC, id\nLIMIT 3 OFFSET 3;",
+     "run": true
+    },
+    {
+     "html": "<div class=\"tip\">Без <code>ORDER BY</code> база может вернуть строки в любом порядке, и «первые три» окажутся случайными.</div>"
+    }
+   ],
+   "id": "l12",
+   "block": 4
+  },
+  {
+   "title": "Собираем всё вместе",
+   "parts": [
+    {
+     "html": "<p>Запрос удобно строить по одной строке и каждый раз запускать. Задача: «два самых высокооплачиваемых сотрудника отделов 1 и 2».</p>"
+    },
+    {
+     "html": "<div class=\"scroll\"><table><tr><th>Строка</th><th>Зачем</th></tr><tr><td><code>SELECT name AS &quot;Имя&quot;, salary AS &quot;Зарплата&quot;</code></td><td>что показать и как назвать</td></tr><tr><td><code>FROM employees</code></td><td>откуда</td></tr><tr><td><code>WHERE dept_id IN (1, 2)</code></td><td>какие строки оставить</td></tr><tr><td><code>ORDER BY salary DESC</code></td><td>как отсортировать</td></tr><tr><td><code>LIMIT 2</code></td><td>сколько взять</td></tr></table></div>"
+    },
+    {
+     "sql": "SELECT name AS \"Имя\", salary AS \"Зарплата\"\nFROM employees\nWHERE dept_id IN (1, 2)\nORDER BY salary DESC\nLIMIT 2;",
+     "run": true
+    },
+    {
+     "html": "<div class=\"tip\">Части пишутся только в таком порядке: SELECT, FROM, WHERE, ORDER BY, LIMIT.</div>"
+    }
+   ],
+   "id": "l13",
+   "block": 4
+  },
+  {
+   "title": "Что такое функция",
+   "parts": [
+    {
+     "html": "<p><b>Функция</b> — готовая команда: даёшь ей значение в скобках, получаешь результат. <code>UPPER(name)</code> значит «возьми имя и сделай буквы большими».</p>"
+    },
+    {
+     "sql": "SELECT name,\n       UPPER(name) AS big_name,\n       LENGTH(name) AS letters\nFROM employees WHERE id <= 3;",
+     "run": true
+    }
+   ],
+   "id": "l14",
+   "block": 5
+  },
+  {
+   "title": "Функции для текста",
+   "parts": [
+    {
+     "html": "<div class=\"scroll\"><table><tr><th>Функция</th><th>Что делает</th></tr><tr><td>UPPER(t) / LOWER(t)</td><td>все буквы большие / маленькие</td></tr><tr><td>INITCAP(t)</td><td>каждое слово с большой буквы</td></tr><tr><td>LENGTH(t)</td><td>сколько символов</td></tr><tr><td>TRIM(t)</td><td>убрать пробелы по краям</td></tr><tr><td>LEFT(t, n) / RIGHT(t, n)</td><td>n символов слева / справа</td></tr><tr><td>SUBSTRING(t FROM a FOR n)</td><td>кусок: с позиции a, длиной n</td></tr><tr><td>POSITION(x IN t)</td><td>на каком месте стоит x</td></tr><tr><td>REPLACE(t, a, b)</td><td>заменить a на b</td></tr><tr><td>CONCAT(a, b)</td><td>склеить</td></tr><tr><td>SPLIT_PART(t, sep, n)</td><td>разрезать по разделителю, взять часть n</td></tr><tr><td>LPAD(t, n, c) / RPAD</td><td>дополнить до длины n</td></tr></table></div>"
+    },
+    {
+     "sql": "SELECT email,\n       LEFT(email, 3) AS first3,\n       SPLIT_PART(email, '@', 1) AS login,\n       REPLACE(email, 'shop.ru', 'mail.ru') AS new_email\nFROM employees WHERE id <= 2;",
+     "run": true
+    }
+   ],
+   "id": "l15",
+   "block": 5
+  },
+  {
+   "title": "Функции для чисел",
+   "parts": [
+    {
+     "html": "<h3>Шаг 1. Округление</h3>"
+    },
+    {
+     "sql": "SELECT ROUND(10 / 3.0, 2) AS rounded,   -- до 2 знаков\n       CEIL(4.1) AS up,                 -- вверх\n       FLOOR(4.9) AS down;              -- вниз",
+     "run": true
+    },
+    {
+     "html": "<h3>Шаг 2. Деление и остаток</h3>"
+    },
+    {
+     "sql": "SELECT 7 / 2 AS whole,\n       7 / 2.0 AS exact,\n       MOD(7, 2) AS remainder;",
+     "run": true
+    },
+    {
+     "html": "<div class=\"tip\">Целое делить на целое — получится целое: 7 / 2 = 3. Нужна дробь — дели на 2.0.</div>"
+    }
+   ],
+   "id": "l16",
+   "block": 5
+  },
+  {
+   "title": "Даты",
+   "parts": [
+    {
+     "html": "<h3>Шаг 1. Достаём часть даты</h3>"
+    },
+    {
+     "sql": "SELECT created,\n       EXTRACT(MONTH FROM created) AS month,\n       TO_CHAR(created, 'DD.MM.YYYY') AS ru_date\nFROM orders WHERE id <= 103;",
+     "run": true
+    },
+    {
+     "html": "<h3>Шаг 2. Считаем с датами</h3>"
+    },
+    {
+     "html": "<p><code>CURRENT_DATE</code> — сегодня. <code>INTERVAL</code> — промежуток времени.</p>"
+    },
+    {
+     "sql": "SELECT created,\n       created + 14 AS plus_14_days,\n       (created + INTERVAL '1 month')::date AS plus_month,\n       DATE_TRUNC('month', created)::date AS month_start\nFROM orders WHERE id <= 103;",
+     "run": true
+    }
+   ],
+   "id": "l17",
+   "block": 5
+  },
+  {
+   "title": "CASE: «если — то — иначе»",
+   "parts": [
+    {
+     "html": "<p>База идёт по условиям сверху вниз и берёт первое подходящее.</p>"
+    },
+    {
+     "html": "<div class=\"scroll\"><table><tr><th>Часть</th><th>По-русски</th></tr><tr><td>CASE</td><td>начинаю проверку</td></tr><tr><td>WHEN условие THEN ответ</td><td>если так, то вот это</td></tr><tr><td>ELSE ответ</td><td>во всех остальных случаях</td></tr><tr><td>END</td><td>проверка закончена</td></tr></table></div>"
+    },
+    {
+     "sql": "SELECT name, salary,\n  CASE\n    WHEN salary >= 180000 THEN 'высокая'\n    WHEN salary >= 120000 THEN 'средняя'\n    ELSE 'стартовая'\n  END AS level\nFROM employees;",
+     "run": true
+    }
+   ],
+   "id": "l18",
+   "block": 5
+  },
+  {
+   "title": "COALESCE и NULLIF: работа с пустыми значениями",
+   "parts": [
+    {
+     "html": "<p><code>COALESCE(a, b)</code> — возьми a, а если там NULL, возьми b. <code>NULLIF(a, b)</code> — верни NULL, если a равно b.</p>"
+    },
+    {
+     "sql": "SELECT name,\n       COALESCE(email, 'почты нет') AS email\nFROM employees;",
+     "run": true
+    },
+    {
+     "sql": "SELECT 100 / NULLIF(0, 0) AS safe_division;  -- NULL вместо ошибки",
+     "run": true
+    }
+   ],
+   "id": "l19",
+   "block": 5
+  },
+  {
+   "title": "CAST: меняем тип значения",
+   "parts": [
+    {
+     "html": "<p>Текст <code>&#x27;42&#x27;</code> и число <code>42</code> для базы разные вещи. <code>CAST</code> превращает одно в другое. Короткая запись в PostgreSQL: <code>::</code>.</p>"
+    },
+    {
+     "sql": "SELECT CAST('42' AS int) + 1 AS number,\n       '2026-12-22'::date + 10 AS future;",
+     "run": true
+    }
+   ],
+   "id": "l20",
+   "block": 5
+  },
+  {
+   "title": "Агрегатные функции: из многих строк одно число",
+   "parts": [
+    {
+     "html": "<div class=\"scroll\"><table><tr><th>Функция</th><th>Что считает</th></tr><tr><td>COUNT(*)</td><td>сколько строк</td></tr><tr><td>COUNT(столбец)</td><td>сколько заполненных значений</td></tr><tr><td>SUM</td><td>сумму</td></tr><tr><td>AVG</td><td>среднее</td></tr><tr><td>MIN / MAX</td><td>наименьшее / наибольшее</td></tr></table></div>"
+    },
+    {
+     "html": "<h3>Шаг 1. Посчитать строки</h3>"
+    },
+    {
+     "sql": "SELECT COUNT(*) AS people\nFROM employees;",
+     "run": true
+    },
+    {
+     "html": "<h3>Шаг 2. Чем отличается COUNT(email)</h3>"
+    },
+    {
+     "sql": "SELECT COUNT(*) AS people,\n       COUNT(email) AS with_email\nFROM employees;",
+     "run": true
+    },
+    {
+     "html": "<h3>Шаг 3. Несколько итогов сразу</h3>"
+    },
+    {
+     "sql": "SELECT SUM(salary) AS total,\n       ROUND(AVG(salary)) AS average,\n       MAX(salary) AS maximum\nFROM employees;",
+     "run": true
+    }
+   ],
+   "id": "l21",
+   "block": 5
+  },
+  {
+   "title": "GROUP BY: итоги по каждой группе",
+   "parts": [
+    {
+     "html": "<p>Представь, что карточки сотрудников разложили по стопкам — по отделам — и каждую стопку посчитали. Одна стопка даёт одну строку ответа.</p>"
+    },
+    {
+     "html": "<h3>Шаг 1. Только группы</h3>"
+    },
+    {
+     "sql": "SELECT dept_id\nFROM employees\nGROUP BY dept_id\nORDER BY dept_id;",
+     "run": true
+    },
+    {
+     "html": "<h3>Шаг 2. Считаем людей в каждой</h3>"
+    },
+    {
+     "sql": "SELECT dept_id, COUNT(*) AS people\nFROM employees\nGROUP BY dept_id\nORDER BY dept_id;",
+     "run": true
+    },
+    {
+     "html": "<h3>Шаг 3. Добавляем сумму зарплат</h3>"
+    },
+    {
+     "sql": "SELECT dept_id,\n       COUNT(*) AS people,\n       SUM(salary) AS fund\nFROM employees\nGROUP BY dept_id\nORDER BY dept_id;",
+     "run": true
+    },
+    {
+     "html": "<div class=\"tip\">Правило: столбец в SELECT либо стоит в GROUP BY, либо обёрнут в функцию подсчёта.</div>"
+    }
+   ],
+   "id": "l22",
+   "block": 5
+  },
+  {
+   "title": "HAVING: фильтр по группам",
+   "parts": [
+    {
+     "html": "<p><code>WHERE</code> отбирает строки <b>до</b> раскладки по стопкам, <code>HAVING</code> — стопки <b>после</b> подсчёта.</p>"
+    },
+    {
+     "html": "<h3>Шаг 1. Отделы, где больше одного человека</h3>"
+    },
+    {
+     "sql": "SELECT dept_id, COUNT(*) AS people\nFROM employees\nGROUP BY dept_id\nHAVING COUNT(*) > 1\nORDER BY dept_id;",
+     "run": true
+    },
+    {
+     "html": "<h3>Шаг 2. WHERE и HAVING вместе</h3>"
+    },
+    {
+     "sql": "SELECT customer_id, SUM(amount) AS total\nFROM orders\nWHERE status = 'paid'        -- сначала только оплаченные\nGROUP BY customer_id         -- по клиентам\nHAVING SUM(amount) > 2000;   -- только крупные",
+     "run": true
+    }
+   ],
+   "id": "l23",
+   "block": 5
+  },
+  {
+   "title": "Ещё полезное для отчётов",
+   "parts": [
+    {
+     "html": "<p><code>FILTER</code> считает только подходящие строки, <code>STRING_AGG</code> склеивает значения группы в одну строку.</p>"
+    },
+    {
+     "sql": "SELECT COUNT(*) AS all_orders,\n       COUNT(*) FILTER (WHERE status = 'paid') AS paid\nFROM orders;",
+     "run": true
+    },
+    {
+     "sql": "SELECT dept_id, STRING_AGG(name, ', ' ORDER BY name) AS names\nFROM employees\nGROUP BY dept_id ORDER BY dept_id;",
+     "run": true
+    },
+    {
+     "html": "<p><code>ROLLUP</code> добавляет общий итог. Строка с <code>NULL</code> внизу — сумма по всем.</p>"
+    },
+    {
+     "sql": "SELECT status, SUM(amount) AS total\nFROM orders\nGROUP BY ROLLUP (status)\nORDER BY status;",
+     "run": true
+    }
+   ],
+   "id": "l24",
+   "block": 5
+  },
+  {
+   "title": "Зачем нужен JOIN",
+   "parts": [
+    {
+     "html": "<p>В таблице сотрудников записан только <b>номер</b> отдела, а название лежит в другой таблице. <code>JOIN</code> («соединить») подставляет одно к другому по общему номеру.</p>"
+    },
+    {
+     "sql": "SELECT name, dept_id FROM employees;",
+     "run": true
+    },
+    {
+     "sql": "SELECT id, name FROM departments;",
+     "run": true
+    },
+    {
+     "html": "<p>Сделаем это глазами: у Анны <code>dept_id</code> = 1. В отделах под <code>id</code> = 1 — «Аналитика». Значит, Анна из Аналитики. <code>JOIN</code> делает то же самое для каждой строки.</p>"
+    }
+   ],
+   "id": "l25",
+   "block": 6
+  },
+  {
+   "title": "INNER JOIN: только найденные пары",
+   "parts": [
+    {
+     "html": "<h3>Шаг 1. Соединяем две таблицы</h3>"
+    },
+    {
+     "html": "<p>Перед столбцом пишем имя таблицы через точку, потому что <code>name</code> есть в обеих.</p>"
+    },
+    {
+     "sql": "SELECT employees.name, departments.name\nFROM employees\nJOIN departments\n  ON employees.dept_id = departments.id;",
+     "run": true
+    },
+    {
+     "html": "<div class=\"scroll\"><table><tr><th>Кусок запроса</th><th>По-русски</th></tr><tr><td><code>FROM employees</code></td><td>берём сотрудников</td></tr><tr><td><code>JOIN departments</code></td><td>присоединяем отделы</td></tr><tr><td><code>ON ... = ...</code></td><td>правило: какие строки считать парой</td></tr><tr><td><code>employees.name</code></td><td>столбец name из таблицы employees</td></tr></table></div>"
+    },
+    {
+     "html": "<h3>Шаг 2. Даём понятные заголовки</h3>"
+    },
+    {
+     "sql": "SELECT employees.name AS employee,\n       departments.name AS department\nFROM employees\nJOIN departments ON employees.dept_id = departments.id;",
+     "run": true
+    },
+    {
+     "html": "<h3>Шаг 3. Короткие прозвища таблиц</h3>"
+    },
+    {
+     "html": "<p><code>employees AS e</code> значит «дальше называю эту таблицу e». Слово <code>AS</code> здесь можно не писать.</p>"
+    },
+    {
+     "sql": "SELECT e.name AS employee, d.name AS department\nFROM employees e\nJOIN departments d ON e.dept_id = d.id;",
+     "run": true
+    },
+    {
+     "html": "<p>Жанны нет: отдел у неё не заполнен, пары не нашлось. Отдела HR тоже нет: в нём нет людей. <code>JOIN</code> и <code>INNER JOIN</code> — одно и то же.</p>"
+    }
+   ],
+   "id": "l26",
+   "block": 6
+  },
+  {
+   "title": "LEFT JOIN: все из левой таблицы",
+   "parts": [
+    {
+     "html": "<p>«Левая» — та, что после <code>FROM</code>. Она остаётся целиком. Если пары нет, справа будет <code>NULL</code>.</p>"
+    },
+    {
+     "sql": "SELECT e.name AS employee, d.name AS department\nFROM employees e\nLEFT JOIN departments d ON e.dept_id = d.id;",
+     "run": true
+    },
+    {
+     "html": "<p>Теперь Жанна на месте, а вместо отдела у неё <code>NULL</code>.</p>"
+    }
+   ],
+   "id": "l27",
+   "block": 6
+  },
+  {
+   "title": "RIGHT JOIN и FULL JOIN",
+   "parts": [
+    {
+     "html": "<h3>Шаг 1. RIGHT: все из правой таблицы</h3>"
+    },
+    {
+     "sql": "SELECT e.name AS employee, d.name AS department\nFROM employees e\nRIGHT JOIN departments d ON e.dept_id = d.id;",
+     "run": true
+    },
+    {
+     "html": "<p>Появился отдел HR без сотрудников.</p>"
+    },
+    {
+     "html": "<h3>Шаг 2. FULL: всё с обеих сторон</h3>"
+    },
+    {
+     "sql": "SELECT e.name AS employee, d.name AS department\nFROM employees e\nFULL JOIN departments d ON e.dept_id = d.id;",
+     "run": true
+    },
+    {
+     "html": "<div class=\"scroll\"><table><tr><th>Вид</th><th>Жанна (без отдела)</th><th>HR (без людей)</th></tr><tr><td>INNER</td><td>нет</td><td>нет</td></tr><tr><td>LEFT</td><td>есть</td><td>нет</td></tr><tr><td>RIGHT</td><td>нет</td><td>есть</td></tr><tr><td>FULL</td><td>есть</td><td>есть</td></tr></table></div>"
+    },
+    {
+     "html": "<div class=\"tip\">Как выбрать: спроси себя, чьи строки нельзя потерять. Эту таблицу ставь после FROM и бери LEFT JOIN.</div>"
+    }
+   ],
+   "id": "l28",
+   "block": 6
+  },
+  {
+   "title": "Найти то, у чего нет пары",
+   "parts": [
+    {
+     "html": "<p>Задача: клиенты без заказов. Берём всех клиентов через <code>LEFT JOIN</code> и оставляем тех, у кого справа пусто.</p>"
+    },
+    {
+     "html": "<h3>Шаг 1. Смотрим все пары</h3>"
+    },
+    {
+     "sql": "SELECT c.name, o.id AS order_id\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id;",
+     "run": true
+    },
+    {
+     "html": "<h3>Шаг 2. Оставляем пустые</h3>"
+    },
+    {
+     "sql": "SELECT c.name\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.id IS NULL;",
+     "run": true
+    }
+   ],
+   "id": "l29",
+   "block": 6
+  },
+  {
+   "title": "Ловушка: WHERE после LEFT JOIN",
+   "parts": [
+    {
+     "html": "<p>Нужны все клиенты и их оплаченные заказы.</p>"
+    },
+    {
+     "html": "<h3>Неправильно</h3>"
+    },
+    {
+     "sql": "SELECT c.name, o.id\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.status = 'paid';",
+     "run": true
+    },
+    {
+     "html": "<p>Семён пропал: <code>WHERE</code> выкинул строку с <code>NULL</code>.</p>"
+    },
+    {
+     "html": "<h3>Правильно: условие внутри ON</h3>"
+    },
+    {
+     "sql": "SELECT c.name, o.id\nFROM customers c\nLEFT JOIN orders o\n  ON o.customer_id = c.id AND o.status = 'paid';",
+     "run": true
+    }
+   ],
+   "id": "l30",
+   "block": 6
+  },
+  {
+   "title": "JOIN трёх и четырёх таблиц",
+   "parts": [
+    {
+     "html": "<p>Добавляем по одной и каждый раз проверяем результат. Вопрос: кто какой товар купил?</p>"
+    },
+    {
+     "html": "<h3>Шаг 1. Заказ и клиент</h3>"
+    },
+    {
+     "sql": "SELECT o.id, c.name\nFROM orders o\nJOIN customers c ON c.id = o.customer_id\nWHERE o.id <= 102;",
+     "run": true
+    },
+    {
+     "html": "<h3>Шаг 2. Добавляем состав заказа</h3>"
+    },
+    {
+     "sql": "SELECT o.id, c.name, i.product_id, i.qty\nFROM orders o\nJOIN customers c ON c.id = o.customer_id\nJOIN order_items i ON i.order_id = o.id\nWHERE o.id <= 102;",
+     "run": true
+    },
+    {
+     "html": "<p>Строк стало больше: в заказе два товара — две строки.</p>"
+    },
+    {
+     "html": "<h3>Шаг 3. Добавляем названия товаров</h3>"
+    },
+    {
+     "sql": "SELECT o.id, c.name, p.title, i.qty\nFROM orders o\nJOIN customers c ON c.id = o.customer_id\nJOIN order_items i ON i.order_id = o.id\nJOIN products p ON p.id = i.product_id\nWHERE o.id <= 102;",
+     "run": true
+    },
+    {
+     "html": "<div class=\"tip\">Когда строк становится больше, суммы из таблицы заказов начинают задваиваться. Не складывай o.amount после присоединения состава заказа.</div>"
+    }
+   ],
+   "id": "l31",
+   "block": 6
+  },
+  {
+   "title": "JOIN вместе с GROUP BY",
+   "parts": [
+    {
+     "html": "<p>Сколько людей в каждом отделе, включая пустые. Считаем <code>COUNT(e.id)</code>, а не <code>COUNT(*)</code>: тогда у HR будет честный ноль.</p>"
+    },
+    {
+     "sql": "SELECT d.name, COUNT(e.id) AS people\nFROM departments d\nLEFT JOIN employees e ON e.dept_id = d.id\nGROUP BY d.id, d.name\nORDER BY d.id;",
+     "run": true
+    }
+   ],
+   "id": "l32",
+   "block": 6
+  },
+  {
+   "title": "SELF JOIN: таблица сама с собой",
+   "parts": [
+    {
+     "html": "<p>Руководитель — тоже сотрудник. Представь две копии таблицы: <code>e</code> — сотрудники, <code>m</code> — их начальники.</p>"
+    },
+    {
+     "sql": "SELECT e.name AS employee, m.name AS manager\nFROM employees e\nJOIN employees m ON e.manager_id = m.id;",
+     "run": true
+    }
+   ],
+   "id": "l33",
+   "block": 6
+  },
+  {
+   "title": "CROSS JOIN: каждый с каждым",
+   "parts": [
+    {
+     "html": "<p>Условия <code>ON</code> нет. Нужен, чтобы получить все сочетания.</p>"
+    },
+    {
+     "sql": "SELECT d.city, p.category\nFROM (SELECT DISTINCT city FROM departments) d\nCROSS JOIN (SELECT DISTINCT category FROM products) p;",
+     "run": true
+    }
+   ],
+   "id": "l34",
+   "block": 6
+  },
+  {
+   "title": "Подзапросы: запрос внутри запроса",
+   "parts": [
+    {
+     "html": "<p>Сначала выполняется то, что в скобках, потом внешний запрос.</p>"
+    },
+    {
+     "html": "<h3>Шаг 1. Узнаём среднюю зарплату</h3>"
+    },
+    {
+     "sql": "SELECT ROUND(AVG(salary)) FROM employees;",
+     "run": true
+    },
+    {
+     "html": "<h3>Шаг 2. Подставляем этот запрос в условие</h3>"
+    },
+    {
+     "sql": "SELECT name, salary FROM employees\nWHERE salary > (SELECT AVG(salary) FROM employees);",
+     "run": true
+    },
+    {
+     "html": "<h3>Шаг 3. Список из подзапроса: IN</h3>"
+    },
+    {
+     "sql": "SELECT name FROM customers\nWHERE id IN (SELECT customer_id FROM orders WHERE status = 'new');",
+     "run": true
+    },
+    {
+     "html": "<h3>Шаг 4. EXISTS: «есть ли хоть одна строка»</h3>"
+    },
+    {
+     "sql": "SELECT name FROM customers c\nWHERE NOT EXISTS (SELECT 1 FROM orders o\n                  WHERE o.customer_id = c.id);",
+     "run": true
+    }
+   ],
+   "id": "l35",
+   "block": 6
+  },
+  {
+   "title": "UNION, INTERSECT, EXCEPT",
+   "parts": [
+    {
+     "html": "<p><code>JOIN</code> приставляет столбцы сбоку, а эти команды складывают результаты друг под другом.</p>"
+    },
+    {
+     "html": "<div class=\"scroll\"><table><tr><th>Команда</th><th>Что вернёт</th></tr><tr><td>UNION</td><td>всё из обоих списков без повторов</td></tr><tr><td>UNION ALL</td><td>всё вместе с повторами</td></tr><tr><td>INTERSECT</td><td>только общее</td></tr><tr><td>EXCEPT</td><td>есть в первом, но нет во втором</td></tr></table></div>"
+    },
+    {
+     "sql": "SELECT city FROM customers\nUNION\nSELECT city FROM departments;",
+     "run": true
+    },
+    {
+     "sql": "SELECT city FROM customers\nEXCEPT\nSELECT city FROM departments;",
+     "run": true
+    }
+   ],
+   "id": "l36",
+   "block": 6
+  }
+ ],
+ "tasks": [
+  {
+   "q": "Покажи названия и цены всех товаров. Таблица `products`, столбцы `title` и `price`.",
+   "sql": "SELECT title, price FROM products;",
+   "id": "t1",
+   "block": 2
+  },
+  {
+   "q": "Покажи имя сотрудника под заголовком «Сотрудник» и его зарплату за полгода под заголовком `half_year`.",
+   "sql": "SELECT name AS \"Сотрудник\",\n       salary * 6 AS half_year\nFROM employees;",
+   "id": "t2",
+   "block": 2
+  },
+  {
+   "q": "Какие бывают категории товаров? Таблица `products`, столбец `category`.",
+   "sql": "SELECT DISTINCT category FROM products;",
+   "id": "t3",
+   "block": 2
+  },
+  {
+   "q": "Покажи имена и зарплаты тех, кто получает меньше 120000.",
+   "sql": "SELECT name, salary FROM employees\nWHERE salary < 120000;",
+   "id": "t4",
+   "block": 3
+  },
+  {
+   "q": "Покажи сотрудников отдела 2 с зарплатой ровно 150000.",
+   "sql": "SELECT name FROM employees\nWHERE dept_id = 2 AND salary = 150000;",
+   "id": "t5",
+   "block": 3
+  },
+  {
+   "q": "Найди клиентов из Москвы или Уфы. Таблица `customers`, столбцы `name` и `city`. Используй `IN`.",
+   "sql": "SELECT name, city FROM customers\nWHERE city IN ('Москва', 'Уфа');",
+   "id": "t6",
+   "block": 3
+  },
+  {
+   "q": "Найди товары, название которых заканчивается на «к».",
+   "sql": "SELECT title FROM products\nWHERE title LIKE '%к';",
+   "id": "t7",
+   "block": 3
+  },
+  {
+   "q": "Кто из сотрудников не привязан ни к одному отделу?",
+   "sql": "SELECT name FROM employees\nWHERE dept_id IS NULL;",
+   "id": "t8",
+   "block": 3
+  },
+  {
+   "q": "Покажи товары от самого дорогого к самому дешёвому.",
+   "sql": "SELECT title, price FROM products\nORDER BY price DESC;",
+   "id": "t9",
+   "block": 4
+  },
+  {
+   "q": "Найди один самый дешёвый товар.",
+   "sql": "SELECT title, price FROM products\nORDER BY price\nLIMIT 1;",
+   "id": "t10",
+   "block": 4
+  },
+  {
+   "q": "Сколько заказов в каждом статусе? Таблица `orders`, столбец `status`.",
+   "sql": "SELECT status, COUNT(*) AS cnt\nFROM orders\nGROUP BY status;",
+   "id": "t11",
+   "block": 5
+  },
+  {
+   "q": "Покажи номер заказа и имя клиента. Таблицы `orders` и `customers`, связь `orders.customer_id = customers.id`.",
+   "sql": "SELECT o.id, c.name\nFROM orders o\nJOIN customers c ON o.customer_id = c.id;",
+   "id": "t12",
+   "block": 6
+  },
+  {
+   "q": "Найди отделы, в которых нет сотрудников.",
+   "sql": "SELECT d.name\nFROM departments d\nLEFT JOIN employees e ON e.dept_id = d.id\nWHERE e.id IS NULL;",
+   "id": "t13",
+   "block": 6
+  },
+  {
+   "id": "x0_0",
+   "q": "Покажи всех клиентов со всеми столбцами.",
+   "sql": "SELECT * FROM customers;",
+   "block": 2
+  },
+  {
+   "id": "x0_1",
+   "q": "Имена и даты найма сотрудников.",
+   "sql": "SELECT name, hired FROM employees;",
+   "block": 2
+  },
+  {
+   "id": "x0_2",
+   "q": "Названия товаров под заголовком «Товар» и цены под заголовком «Цена».",
+   "sql": "SELECT title AS \"Товар\", price AS \"Цена\" FROM products;",
+   "block": 2
+  },
+  {
+   "id": "x0_3",
+   "q": "Какие статусы заказов вообще встречаются?",
+   "sql": "SELECT DISTINCT status FROM orders;",
+   "block": 2
+  },
+  {
+   "id": "x0_4",
+   "q": "Заказы дороже 1000.",
+   "sql": "SELECT id, amount FROM orders WHERE amount > 1000;",
+   "block": 3
+  },
+  {
+   "id": "x0_5",
+   "q": "Оплаченные заказы дешевле 2000.",
+   "sql": "SELECT id, amount FROM orders\nWHERE status = 'paid' AND amount < 2000;",
+   "block": 3
+  },
+  {
+   "id": "x0_6",
+   "q": "Сотрудники, нанятые в 2024 году и позже.",
+   "sql": "SELECT name, hired FROM employees\nWHERE hired >= '2024-01-01';",
+   "block": 3
+  },
+  {
+   "id": "x0_7",
+   "q": "Товары ценой от 100 до 1500 включительно.",
+   "sql": "SELECT title, price FROM products\nWHERE price BETWEEN 100 AND 1500;",
+   "block": 3
+  },
+  {
+   "id": "x0_8",
+   "q": "Клиенты не из Москвы.",
+   "sql": "SELECT name, city FROM customers\nWHERE city <> 'Москва';",
+   "block": 3
+  },
+  {
+   "id": "x0_9",
+   "q": "Сотрудники, чьё имя начинается на «А» или «Б».",
+   "sql": "SELECT name FROM employees\nWHERE name LIKE 'А%' OR name LIKE 'Б%';",
+   "block": 3
+  },
+  {
+   "id": "x0_10",
+   "q": "Два последних по дате заказа.",
+   "sql": "SELECT id, created FROM orders\nORDER BY created DESC\nLIMIT 2;",
+   "block": 4
+  },
+  {
+   "id": "x0_11",
+   "q": "Сотрудники с почтой, по алфавиту.",
+   "sql": "SELECT name, email FROM employees\nWHERE email IS NOT NULL\nORDER BY name;",
+   "block": 4
+  },
+  {
+   "id": "x1_0",
+   "q": "Сколько всего товаров?",
+   "sql": "SELECT COUNT(*) AS cnt FROM products;",
+   "block": 5
+  },
+  {
+   "id": "x1_1",
+   "q": "Общая сумма оплаченных заказов.",
+   "sql": "SELECT SUM(amount) AS total FROM orders\nWHERE status = 'paid';",
+   "block": 5
+  },
+  {
+   "id": "x1_2",
+   "q": "Самый дешёвый и самый дорогой товар: только цены.",
+   "sql": "SELECT MIN(price) AS cheap, MAX(price) AS expensive\nFROM products;",
+   "block": 5
+  },
+  {
+   "id": "x1_3",
+   "q": "Средняя зарплата, округлённая до целого.",
+   "sql": "SELECT ROUND(AVG(salary)) AS avg_salary FROM employees;",
+   "block": 5
+  },
+  {
+   "id": "x1_4",
+   "q": "Сколько товаров в каждой категории?",
+   "sql": "SELECT category, COUNT(*) AS cnt\nFROM products GROUP BY category;",
+   "block": 5
+  },
+  {
+   "id": "x1_5",
+   "q": "Сумма заказов по каждому клиенту (по customer_id), от большей.",
+   "sql": "SELECT customer_id, SUM(amount) AS total\nFROM orders GROUP BY customer_id\nORDER BY total DESC;",
+   "block": 5
+  },
+  {
+   "id": "x1_6",
+   "q": "Клиенты (customer_id), у которых больше одного заказа.",
+   "sql": "SELECT customer_id, COUNT(*) AS cnt\nFROM orders GROUP BY customer_id\nHAVING COUNT(*) > 1;",
+   "block": 5
+  },
+  {
+   "id": "x1_7",
+   "q": "Средняя цена по категориям, только где она выше 1000.",
+   "sql": "SELECT category, ROUND(AVG(price)) AS avg_price\nFROM products GROUP BY category\nHAVING AVG(price) > 1000;",
+   "block": 5
+  },
+  {
+   "id": "x1_8",
+   "q": "Сколько заказов в каждом месяце?",
+   "sql": "SELECT EXTRACT(MONTH FROM created) AS month, COUNT(*) AS cnt\nFROM orders GROUP BY 1 ORDER BY 1;",
+   "block": 5
+  },
+  {
+   "id": "x1_9",
+   "q": "Раздели товары на «дорогие» (от 1000) и «дешёвые».",
+   "sql": "SELECT title,\n  CASE WHEN price >= 1000 THEN 'дорогой'\n       ELSE 'дешёвый' END AS kind\nFROM products;",
+   "block": 5
+  },
+  {
+   "id": "x2_0",
+   "q": "Каждый сотрудник с отделом и городом отдела.",
+   "sql": "SELECT e.name, d.name AS dept, d.city\nFROM employees e\nJOIN departments d ON d.id = e.dept_id;",
+   "block": 6
+  },
+  {
+   "id": "x2_1",
+   "q": "Заказы клиентов из Москвы.",
+   "sql": "SELECT o.id, c.name, o.amount\nFROM orders o\nJOIN customers c ON c.id = o.customer_id\nWHERE c.city = 'Москва';",
+   "block": 6
+  },
+  {
+   "id": "x2_2",
+   "q": "Все клиенты и количество их заказов, включая ноль.",
+   "sql": "SELECT c.name, COUNT(o.id) AS cnt\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name ORDER BY c.id;",
+   "block": 6
+  },
+  {
+   "id": "x2_3",
+   "q": "Названия товаров в заказе 101.",
+   "sql": "SELECT p.title, i.qty\nFROM order_items i\nJOIN products p ON p.id = i.product_id\nWHERE i.order_id = 101;",
+   "block": 6
+  },
+  {
+   "id": "x2_4",
+   "q": "Сколько штук каждого товара заказано (без отменённых заказов).",
+   "sql": "SELECT p.title, SUM(i.qty) AS total_qty\nFROM order_items i\nJOIN orders o ON o.id = i.order_id\nJOIN products p ON p.id = i.product_id\nWHERE o.status <> 'cancelled'\nGROUP BY p.id, p.title ORDER BY total_qty DESC, p.title;",
+   "block": 6
+  },
+  {
+   "id": "x2_5",
+   "q": "Фонд зарплат по названиям отделов.",
+   "sql": "SELECT d.name, SUM(e.salary) AS fund\nFROM departments d\nJOIN employees e ON e.dept_id = d.id\nGROUP BY d.id, d.name ORDER BY fund DESC;",
+   "block": 6
+  },
+  {
+   "id": "x2_6",
+   "q": "Сотрудники, которые получают меньше своего руководителя.",
+   "sql": "SELECT e.name, e.salary, m.name AS manager, m.salary AS m_salary\nFROM employees e\nJOIN employees m ON m.id = e.manager_id\nWHERE e.salary < m.salary;",
+   "block": 6
+  },
+  {
+   "id": "x2_7",
+   "q": "Клиенты, покупавшие канцелярию.",
+   "sql": "SELECT DISTINCT c.name\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nJOIN order_items i ON i.order_id = o.id\nJOIN products p ON p.id = i.product_id\nWHERE p.category = 'канцелярия';",
+   "block": 6
+  },
+  {
+   "id": "x3_0",
+   "q": "Товары дороже средней цены.",
+   "sql": "SELECT title, price FROM products\nWHERE price > (SELECT AVG(price) FROM products);",
+   "block": 6
+  },
+  {
+   "id": "x3_1",
+   "q": "Клиенты без заказов — через NOT EXISTS.",
+   "sql": "SELECT name FROM customers c\nWHERE NOT EXISTS (SELECT 1 FROM orders o\n                  WHERE o.customer_id = c.id);",
+   "block": 6
+  },
+  {
+   "id": "x3_2",
+   "q": "Сотрудник со второй по величине зарплатой (все, если их несколько).",
+   "sql": "SELECT name, salary FROM (\n  SELECT name, salary,\n         DENSE_RANK() OVER (ORDER BY salary DESC) AS r\n  FROM employees) t\nWHERE r = 2;",
+   "block": 6
+  },
+  {
+   "id": "x3_3",
+   "q": "Последний заказ каждого клиента.",
+   "sql": "SELECT customer_id, id, created FROM (\n  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id\n                               ORDER BY created DESC) AS rn\n  FROM orders) t\nWHERE rn = 1 ORDER BY customer_id;",
+   "block": 6
+  },
+  {
+   "id": "x3_4",
+   "q": "Накопительная сумма оплаченных заказов по датам.",
+   "sql": "SELECT created, amount,\n       SUM(amount) OVER (ORDER BY created) AS running\nFROM orders WHERE status = 'paid';",
+   "block": 6
+  },
+  {
+   "id": "x3_5",
+   "q": "Подними цену канцелярии на 10% и покажи новые цены.",
+   "sql": "UPDATE products SET price = price * 1.1\nWHERE category = 'канцелярия'\nRETURNING title, price;",
+   "block": 6
+  }
+ ]
+}
