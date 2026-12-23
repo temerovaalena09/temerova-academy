@@ -3,7 +3,8 @@ name: Deploy Temerova Academy
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -30,12 +31,12 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Build
         run: npm run build
 
-            - name: Setup Pages
+      - name: Setup Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
